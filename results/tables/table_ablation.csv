@@ -1,0 +1,8 @@
+ablation,accuracy,accuracy_sd,macro,macro_sd,delta_macro,welch_p,recall_sd
+bilstm_additive,89.02,0.47,79.12,1.19,1.69,0.1179,3.28
+bilstm_only,89.27,0.17,79.0,0.73,1.57,0.0567,2.28
+cnn_only,89.3,0.16,77.86,0.82,0.42,0.5359,0.07
+cnn_bilstm_dotprod,88.98,0.79,77.57,1.82,0.14,0.9114,3.41
+cnn_unilstm_additive,88.7,0.26,77.57,1.02,0.14,0.8582,1.97
+cnn_bilstm_additive (complete model),88.69,0.17,77.43,0.71,,,3.5
+cnn_bilstm,88.13,0.27,76.96,1.07,-0.47,0.5645,6.2

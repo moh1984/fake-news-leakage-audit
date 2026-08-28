@@ -1,0 +1,8 @@
+model,accuracy_sd,recall_sd,specificity_sd,macro_sd,without_dominant_sd
+cnn_only,0.16,0.07,0.35,0.82,0.51
+bilstm_only,0.17,2.28,1.61,0.73,0.41
+bilstm_additive,0.47,3.28,2.88,1.19,1.13
+cnn_bilstm,0.27,6.2,4.7,1.07,1.61
+cnn_bilstm_dotprod,0.79,3.41,4.23,1.82,1.33
+cnn_unilstm_additive,0.26,1.97,1.25,1.02,0.5
+cnn_bilstm_additive,0.17,3.5,3.22,0.71,0.33

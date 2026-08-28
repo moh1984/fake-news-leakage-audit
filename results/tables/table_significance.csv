@@ -1,0 +1,7 @@
+reference,other,delta_acc,n01,n10,chi2,p_mcnemar,p_bonferroni,cohen_h,welch_p_over_seeds
+cnn_bilstm_additive,cnn_only,-0.76,504,603,8.68,0.003224809492408457,0.019348856954450742,-0.024,0.0103
+cnn_bilstm_additive,bilstm_only,-0.69,419,509,8.54,0.003482740930588769,0.020896445583532614,-0.022,0.0138
+cnn_bilstm_additive,bilstm_additive,-0.07,531,540,0.06,0.8068800506843417,1.0,-0.002,0.3568
+cnn_bilstm_additive,cnn_bilstm,0.57,472,397,6.3,0.012063612559092312,0.07238167535455386,0.018,0.049
+cnn_bilstm_additive,cnn_bilstm_dotprod,-1.04,395,531,19.68,9.148630671513509e-06,5.489178402908105e-05,-0.033,0.6035
+cnn_bilstm_additive,cnn_unilstm_additive,0.2,536,510,0.6,0.4395279924999699,1.0,0.006,0.9894

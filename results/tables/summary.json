@@ -1,0 +1,44 @@
+{
+  "runs": 21,
+  "architectures": [
+    "bilstm_additive",
+    "bilstm_only",
+    "cnn_bilstm",
+    "cnn_bilstm_additive",
+    "cnn_bilstm_dotprod",
+    "cnn_only",
+    "cnn_unilstm_additive"
+  ],
+  "seeds": [
+    42,
+    1337,
+    2024
+  ],
+  "pooled_accuracy": {
+    "bilstm_additive": 89.02,
+    "bilstm_only": 89.27,
+    "cnn_bilstm": 88.13,
+    "cnn_bilstm_additive": 88.69,
+    "cnn_bilstm_dotprod": 88.98,
+    "cnn_only": 89.3,
+    "cnn_unilstm_additive": 88.7
+  },
+  "macro_accuracy": {
+    "bilstm_additive": 79.12,
+    "bilstm_only": 79.0,
+    "cnn_bilstm": 76.96,
+    "cnn_bilstm_additive": 77.43,
+    "cnn_bilstm_dotprod": 77.57,
+    "cnn_only": 77.86,
+    "cnn_unilstm_additive": 77.57
+  },
+  "without_dominant": {
+    "bilstm_additive": 72.21,
+    "bilstm_only": 72.7,
+    "cnn_bilstm": 69.92,
+    "cnn_bilstm_additive": 71.02,
+    "cnn_bilstm_dotprod": 71.08,
+    "cnn_only": 71.55,
+    "cnn_unilstm_additive": 71.36
+  }
+}

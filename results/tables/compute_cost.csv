@@ -1,0 +1,8 @@
+architecture,runs,train_hours,mean_epochs,mean_best_epoch,mean_latency_ms_single,trainable_params
+cnn_only,3,0.40,34.7,26.7,3.43,510593
+bilstm_only,3,0.35,12.3,4.3,8.14,455809
+bilstm_additive,3,0.41,13.0,5.0,9.41,538370
+cnn_bilstm,3,0.66,15.7,7.7,8.49,1019521
+cnn_bilstm_dotprod,3,0.84,19.0,11.0,8.55,1019777
+cnn_unilstm_additive,3,0.54,17.7,9.7,6.46,773762
+cnn_bilstm_additive,3,0.90,18.7,10.7,9.48,1085570

@@ -1,0 +1,7 @@
+Model,n,Acc_mean,Acc_sd,Acc_min,Acc_max,F1_mean,AUC_mean,Epochs_mean
+cnn_only,3,89.3,0.16,89.12,89.42,88.28,0.9709,34.7
+bilstm_only,3,89.27,0.17,89.09,89.41,87.89,0.9693,12.3
+cnn_bilstm_dotprod,3,88.98,0.79,88.1,89.65,87.96,0.9691,19.0
+cnn_unilstm_additive,3,88.7,0.26,88.41,88.92,87.24,0.9665,17.7
+cnn_bilstm_additive,3,88.69,0.17,88.58,88.89,87.55,0.967,18.7
+cnn_bilstm,3,88.13,0.27,87.91,88.44,86.81,0.9657,15.7

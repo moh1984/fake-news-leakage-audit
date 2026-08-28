@@ -1,0 +1,7 @@
+artifact,docs,pct,purity,predicts
+reuters_dateline,21282,22.03,99.9,real
+featured_image_via,6115,6.33,100.0,fake
+getty,4056,4.2,99.9,fake
+twitter_embed,4010,4.15,99.8,fake
+photo_credit,681,0.7,99.0,fake
+reuters_word,30,0.03,53.3,real

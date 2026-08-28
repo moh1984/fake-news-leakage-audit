@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: "Leakage-audited cross-dataset evaluation protocol for fake news detection"
+message: "If you use this protocol or these results, please cite the manuscript below."
+type: software
+authors:
+  - family-names: Alkhazaleh
+    given-names: Mohammad
+    affiliation: "Faculty of Information Technology, Isra University, Amman, Jordan"
+    email: m.alkhazaleh@iu.edu.jo
+  - family-names: Baklizi
+    given-names: Mahmoud
+    affiliation: "Faculty of Information Technology, University of Petra, Amman, Jordan"
+  - family-names: Alzghoul
+    given-names: Musab
+    affiliation: "Faculty of Information Technology, Isra University, Amman, Jordan"
+  - family-names: Al Sardy
+    given-names: Loui
+    affiliation: "Department of Computer Science, FAU Erlangen-Nuernberg, Germany"
+license: MIT
+repository-code: "https://github.com/moh1984/fake-news-leakage-audit"
+keywords:
+  - fake news detection
+  - data leakage
+  - evaluation protocol
+  - reproducibility
+  - negative results
