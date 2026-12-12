@@ -1,10 +1,14 @@
-# Do hybrid architectures earn their cost in fake news detection?
+# A leakage-audited comparison of neural architectures for fake news detection
 
-A leakage-audited cross-dataset evaluation protocol, and a negative result.
+A cross-dataset evaluation protocol, and a negative result.
 
-Companion repository for a manuscript under revision at *Bulletin of Electrical Engineering
-and Informatics* (ID 12782). All released results are reproducible from the code here together with
-the public source corpora documented below; nothing is quoted from a run we cannot reproduce.
+Companion repository for the article published in *Bulletin of Electrical Engineering and
+Informatics*, Vol. 15, No. 6, December 2026, pp. 5514–5531,
+[doi:10.11591/eei.v15i6.12782](https://doi.org/10.11591/eei.v15i6.12782). The article is open
+access under the CC BY-SA licence and a copy is in
+[`docs/`](docs/Alkhazaleh2026_BEEI_leakage-audited-comparison.pdf). All released results are
+reproducible from the code here together with the public source corpora documented below;
+nothing is quoted from a run we cannot reproduce.
 
 ---
 
@@ -22,8 +26,8 @@ without scrubbing is attributable to these patterns.
 WELFake's fake class are exact duplicates against 1.4% of its real class. Under a random
 split this leaks one class preferentially and inflates recall specifically.
 
-**3. After both channels are mitigated, the architectures are indistinguishable.** Seven
-variants, three seeds each, one protocol:
+**3. After both channels are mitigated, no robust separation between the architectures is
+detected.** Seven variants, three seeds each, one protocol:
 
 | Architecture | Pooled acc | Macro acc | Without WELFake | Recall SD |
 |---|---|---|---|---|
@@ -35,18 +39,24 @@ variants, three seeds each, one protocol:
 | CNN + UniLSTM + additive attn | 88.70 ± 0.26 | 77.57 ± 1.02 | 71.36 ± 0.50 | 1.97 |
 | CNN + BiLSTM + additive attn | 88.69 ± 0.17 | 77.43 ± 0.71 | 71.02 ± 0.33 | 3.50 |
 
-The three single-branch models lead. No pairwise difference in macro-averaged accuracy is
-significant. The few significant differences on pooled accuracy, including every significant
-McNemar comparison, carry Cohen's h below 0.04 — statistically significant but practically
-negligible.
+The three single-branch models lead. The spread between the macro-averaged accuracies is
+2.16 points, smaller than the 2.63 expected from seed variation alone, and no pairwise
+difference in macro-averaged accuracy reaches significance under a Welch test on the
+seed-level values. The few significant differences on pooled accuracy, including every
+significant McNemar comparison, carry Cohen's h below 0.04 — statistically significant but
+practically negligible.
+
+With three seeds the design has limited power to detect small differences. This is an
+**absence of detected separation, not evidence of equivalence.**
 
 **4. A linear classifier is within 1.25 points of the best neural model.** A TF-IDF logistic
 regression fitted in 77 seconds on CPU reaches 88.05% pooled, against 89.30% for the best
 neural architecture and 88.69% for the hybrid our earlier draft proposed. One linear model per
 dataset gives a macro average of **81.10%**, higher than any neural macro average here, and
-beats all seven architectures on LIAR (59.05 vs 57.97) and FakeNewsNet (78.32 vs 71.56). The
-neural models lead only on WELFake, by 0.82 points, at roughly fourteen times the per-model training cost. The LIAR result also settles an interpretation: the failure there is a property of
-the data, not of neural capacity.
+beats all seven architectures on LIAR (59.05 against the best neural result, 57.97) and on
+FakeNewsNet (78.32 against 73.43). The neural models lead only on WELFake, by 0.82 points, at
+roughly fourteen times the per-model training cost. The LIAR result also settles an
+interpretation: the failure there is a property of the data, not of neural capacity.
 
 **5. Stability separates the architectures where accuracy does not.** CNN reproduces its
 recall to ±0.07 points across seeds. The composite models swing by up to 6.2 points in
@@ -56,15 +66,17 @@ random seed is not deployable at a fixed threshold, whatever its mean accuracy.
 **6. The pooled number is not measuring what it appears to.** WELFake is 72.5% of the test
 set and contributes 69.59 of the 89.30 pooled accuracy points. Remove it and accuracy falls
 to 71.55%. On LIAR, every architecture and seed we ran gives an AUC between 0.57 and 0.59, and
-thresholded accuracy averages 56.29% against a 55.86% majority baseline — a lift of under half a
-point. The models learn essentially nothing there, and the pooled figure hides it completely.
+thresholded accuracy averages 56.29% across all 21 runs against a 55.86% majority baseline — a
+lift of under half a point. The convolutional baseline the article reports in detail sits
+**below** that baseline, at 55.44 ± 0.82% for a lift of −0.42. The models learn essentially
+nothing there, and the pooled figure hides it completely.
 
 ---
 
 ## What changed relative to the submitted manuscript
 
-This repository documents a substantial revision, including retraction of our own central
-claim. See [`docs/CHANGES.md`](docs/CHANGES.md) for the full list. The largest items:
+The published article is a substantial revision of the submitted manuscript, including
+retraction of our own central claim. The largest items:
 
 - The submitted version reported the hybrid model outperforming CNN by 3.9 points and
   BiLSTM by 6.8. **Neither reproduces.** Measured across three seeds the differences are
@@ -81,21 +93,26 @@ claim. See [`docs/CHANGES.md`](docs/CHANGES.md) for the full list. The largest i
 ## Repository layout
 
 ```
-src/analyze.py            rebuild the prediction-derived tables (CPU, seconds)
-src/leakage_audit.py      measure publisher-artifact separability on any corpus
-src/verify_tables.py      check the manuscript and letter against the CSVs
-src/verify_docs.py        check this README, PROTOCOL and CHANGES against the same CSVs
-src/make_figures.py       regenerate all nine figures from results/
-src/figures_*.py          the three figure generators it calls
-notebooks/                the full training pipeline, Kaggle-ready
-docs/PROTOCOL.md          the evaluation protocol in reproducible detail
-docs/CHANGES.md           what changed from the submitted manuscript, and why
-results/predictions/      per-article predictions, one CSV per (architecture, seed)
-results/tables/           generated tables
-results/histories/        per-run training logs: epochs, wall-clock time, latency
-docs/response_letter.docx point-by-point response to the reviewers
-results/split_assignments.csv    per-article partition, the check on the leakage claims
+src/analyze.py                  rebuild the prediction-derived tables (CPU, seconds)
+src/leakage_audit.py            measure publisher-artifact separability on any corpus
+src/verify_tables.py            check a manuscript or letter .docx against the CSVs
+src/verify_docs.py              check this README and PROTOCOL against the same CSVs
+src/make_figures.py             regenerate all nine figures from results/
+src/figures_results.py          the three figure generators make_figures.py calls
+src/figures_baselines_and_protocol.py
+src/figures_architecture_and_confusion.py
+notebooks/reproduction.ipynb    the full training pipeline, Kaggle-ready
+notebooks/*_cell.py             the individual notebook cells, kept reviewable as plain Python
+docs/PROTOCOL.md                the evaluation protocol in reproducible detail
+docs/Alkhazaleh2026_BEEI_leakage-audited-comparison.pdf    the published article
+results/split_assignments.csv   per-article partition, the check on the leakage claims
+results/predictions/            per-article predictions, one CSV per (architecture, seed)
+results/tables/                 generated tables
+results/histories/              per-run training logs: epochs, wall-clock time, latency
 ```
+
+The manuscript and the response letter are not redistributed here; `verify_tables.py` takes a
+path to either.
 
 ## Reproducing the analysis
 
@@ -106,11 +123,10 @@ re-training:
 pip install -r requirements.txt
 python src/analyze.py --preds results/predictions --out results/tables
 python src/make_figures.py          # regenerates all nine figures into figures/
-python src/verify_tables.py         # checks the manuscript and the response letter
 python src/verify_docs.py           # checks the prose in this repository
 ```
 
-All four run from a clone with no arguments and no GPU. They were verified on a copy of this
+All three run from a clone with no arguments and no GPU. They were verified on a copy of this
 repository with the original checkout removed from the filesystem, after an absolute path left
 in one figure script made an earlier check pass on the author's machine and fail everywhere
 else.
@@ -121,7 +137,7 @@ statistic we did not think to report can be computed from them.
 To check that the manuscript matches these files rather than a stale copy of them:
 
 ```bash
-python src/verify_tables.py docs/manuscript.docx .
+$ python src/verify_tables.py path/to/manuscript.docx .
 ```
 
 This compares every numeric cell in every table against the generated CSVs, flags any two tables
@@ -164,16 +180,35 @@ pooled figure — the last of which is a check the submitted manuscript would no
   leave-one-dataset-out transfer is unmeasured.
 - **Source isolation is not complete.** See the WELFake note below; the three leakage channels are
   mitigated, not eliminated.
-- **A negative result is not proof of absence.** We show that seven architectures are
-  indistinguishable *on this corpus under this protocol*. A larger or better-matched corpus
-  might separate them.
+- **A negative result is not proof of absence.** We detect no robust separation between seven
+  architectures *on this corpus under this protocol*, with three seeds each. That is an absence
+  of detected separation, not evidence of equivalence; a larger or better-matched corpus, or
+  more seeds, might separate them.
 
 ## Citation
 
-See `CITATION.cff`. If you use the protocol rather than the results, `docs/PROTOCOL.md` is
+```bibtex
+@article{Alkhazaleh2026,
+  author  = {Alkhazaleh, Mohammad and Baklizi, Mahmoud and Alzghoul, Musab and Al Sardy, Loui},
+  title   = {A leakage-audited comparison of neural architectures for fake news detection:
+             a cross-dataset evaluation},
+  journal = {Bulletin of Electrical Engineering and Informatics},
+  volume  = {15},
+  number  = {6},
+  pages   = {5514--5531},
+  month   = dec,
+  year    = {2026},
+  issn    = {2302-9285},
+  doi     = {10.11591/eei.v15i6.12782}
+}
+```
+
+See also `CITATION.cff`. If you use the protocol rather than the results, `docs/PROTOCOL.md` is
 the part worth citing.
 
 ## License
 
-MIT for the code. The four corpora retain their original licences and are not redistributed
-here; the notebook fetches them from their sources.
+MIT for the code (see `LICENSE`). The published article is open access under CC BY-SA. The
+four corpora retain their original licences and are not redistributed here; the notebook
+fetches them from their sources.
+
