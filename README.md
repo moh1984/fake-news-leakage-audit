@@ -76,7 +76,8 @@ nothing there, and the pooled figure hides it completely.
 ## What changed relative to the submitted manuscript
 
 The published article is a substantial revision of the submitted manuscript, including
-retraction of our own central claim. The largest items:
+retraction of our own central claim. See [`docs/CHANGES.md`](docs/CHANGES.md) for the full
+list. The largest items:
 
 - The submitted version reported the hybrid model outperforming CNN by 3.9 points and
   BiLSTM by 6.8. **Neither reproduces.** Measured across three seeds the differences are
@@ -96,7 +97,7 @@ retraction of our own central claim. The largest items:
 src/analyze.py                  rebuild the prediction-derived tables (CPU, seconds)
 src/leakage_audit.py            measure publisher-artifact separability on any corpus
 src/verify_tables.py            check a manuscript or letter .docx against the CSVs
-src/verify_docs.py              check this README and PROTOCOL against the same CSVs
+src/verify_docs.py              check this README, PROTOCOL and CHANGES against the same CSVs
 src/make_figures.py             regenerate all nine figures from results/
 src/figures_results.py          the three figure generators make_figures.py calls
 src/figures_baselines_and_protocol.py
@@ -104,6 +105,7 @@ src/figures_architecture_and_confusion.py
 notebooks/reproduction.ipynb    the full training pipeline, Kaggle-ready
 notebooks/*_cell.py             the individual notebook cells, kept reviewable as plain Python
 docs/PROTOCOL.md                the evaluation protocol in reproducible detail
+docs/CHANGES.md                 what changed from the submitted manuscript, and why
 docs/Alkhazaleh2026_BEEI_leakage-audited-comparison.pdf    the published article
 results/split_assignments.csv   per-article partition, the check on the leakage claims
 results/predictions/            per-article predictions, one CSV per (architecture, seed)
