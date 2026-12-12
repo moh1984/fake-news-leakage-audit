@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 title: "Leakage-audited cross-dataset evaluation protocol for fake news detection"
-message: "If you use this protocol or these results, please cite the manuscript below."
+message: "If you use this protocol or these results, please cite the article below."
 type: software
 authors:
   - family-names: Alkhazaleh
@@ -15,7 +15,7 @@ authors:
     affiliation: "Faculty of Information Technology, Isra University, Amman, Jordan"
   - family-names: Al Sardy
     given-names: Loui
-    affiliation: "Department of Computer Science, FAU Erlangen-Nuernberg, Germany"
+    affiliation: "Department of Computer Science, Friedrich-Alexander-Universität Erlangen-Nürnberg, Erlangen, Germany"
 license: MIT
 repository-code: "https://github.com/moh1984/fake-news-leakage-audit"
 keywords:
@@ -24,3 +24,27 @@ keywords:
   - evaluation protocol
   - reproducibility
   - negative results
+  - cross-dataset evaluation
+  - text classification
+preferred-citation:
+  type: article
+  title: "A leakage-audited comparison of neural architectures for fake news detection: a cross-dataset evaluation"
+  authors:
+    - family-names: Alkhazaleh
+      given-names: Mohammad
+    - family-names: Baklizi
+      given-names: Mahmoud
+    - family-names: Alzghoul
+      given-names: Musab
+    - family-names: Al Sardy
+      given-names: Loui
+  journal: "Bulletin of Electrical Engineering and Informatics"
+  volume: 15
+  issue: 6
+  start: 5514
+  end: 5531
+  year: 2026
+  month: 12
+  issn: "2302-9285"
+  doi: "10.11591/eei.v15i6.12782"
+  url: "https://doi.org/10.11591/eei.v15i6.12782"
